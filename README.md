@@ -1,46 +1,52 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/hero-dark.svg">
+  <img src="./.github/readme/hero-light.svg" width="100%" alt="bacli: your analyst and your sysadmin, in one terminal. A terminal session shows tool calls resolving to allow, ask or deny.">
+</picture>
+
 <p align="center">
-  <img src="./.github/readme/hero.svg" width="100%" alt="bacli — a terminal AI agent for Business Analysts and System Administrators">
+  <a href="#install-in-a-minute"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="#two-agents-one-terminal"><b>Agents</b></a> &nbsp;·&nbsp;
+  <a href="#configure-it-in-layers"><b>Configure</b></a> &nbsp;·&nbsp;
+  <a href="#under-the-hood"><b>Architecture</b></a> &nbsp;·&nbsp;
+  <a href="SECURITY.md"><b>Security</b></a>
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=600&amp;size=18&amp;duration=2600&amp;pause=700&amp;color=F4C65A&amp;center=true&amp;vCenter=true&amp;width=850&amp;height=42&amp;lines=Two+agents+in+one+terminal%3A+BA+and+SysAdmin.;BRDs%2C+Mermaid+diagrams%2C+DOCX%2C+PDF+and+Excel.;Dockerfiles%2C+Kubernetes%2C+Terraform+and+scripts.;Every+tool+call+is+allow%2C+ask+or+deny." alt="Typing summary of bacli">
+  <img src="https://img.shields.io/badge/node-%E2%89%A520-17140f?style=flat-square" alt="Node 20 or newer">
+  <img src="https://img.shields.io/github/languages/top/kamikaze1120/BACLI?style=flat-square&amp;color=17140f" alt="Top language">
+  <img src="https://img.shields.io/github/last-commit/kamikaze1120/BACLI?style=flat-square&amp;label=updated&amp;color=b8730a" alt="Last commit">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/kamikaze1120/BACLI?style=flat-square&amp;color=b8730a" alt="MIT license"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/github/last-commit/kamikaze1120/BACLI?style=for-the-badge&amp;labelColor=15103A&amp;color=F4C65A" alt="Last commit">
-  <img src="https://img.shields.io/github/languages/top/kamikaze1120/BACLI?style=for-the-badge&amp;labelColor=15103A&amp;color=BD3CFF" alt="Top language">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/kamikaze1120/BACLI?style=for-the-badge&amp;labelColor=15103A&amp;color=F4C65A" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-5cf2a6?style=for-the-badge&amp;labelColor=15103A" alt="Node 20 or newer">
-</p>
+<br>
 
 **bacli** is an AI agent that runs in your terminal. It has two modes. The **BA agent** writes requirements documents, diagrams, spreadsheets and SQL analysis. The **SysAdmin agent** writes Dockerfiles, Kubernetes manifests, Terraform and scripts, and can run commands over SSH. It uses an Ink + React TUI, works with any OpenAI-compatible model endpoint, checks a per-tool permission rule before every action, and stores sessions in a local SQLite database.
 
-<p align="center"><sub><code>TYPESCRIPT</code> ✦ <code>INK TUI</code> ✦ <code>AI SDK</code> ✦ <code>OPENAI-COMPATIBLE</code> ✦ <code>SQLITE</code> ✦ <code>MIT</code></sub></p>
+## Two agents. One terminal.
 
-<h2 align="center">✦ TWO AGENTS, ONE TOOL ✦</h2>
-<p align="center"><sub>PRESS <code>TAB</code> TO SWITCH</sub></p>
+Press <kbd>Tab</kbd> to switch between them.
 
 <table>
   <tr>
-    <th width="50%">🎯 BA agent <sub>(default)</sub></th>
-    <th width="50%">⚡ SysAdmin agent <sub>(<code>bacli sysadmin</code>)</sub></th>
+    <th width="50%">BA agent <sub>(default)</sub></th>
+    <th width="50%">SysAdmin agent <sub>(<code>bacli sysadmin</code>)</sub></th>
   </tr>
   <tr>
     <td valign="top">
-      📄 <b>document</b> — DOCX, PDF or Markdown output with no watermarks<br>
-      📊 <b>spreadsheet</b> — multi-sheet Excel workbooks<br>
-      🧭 <b>diagram</b> — Mermaid flowchart, sequence, ERD, class, Gantt and pie<br>
-      🧩 <b>template</b> — BRD, FRD, user story, acceptance criteria, meeting notes, RACI, SWOT and status report<br>
-      📈 <b>dataAnalysis</b> — CSV/JSON summary stats, columns and trends<br>
-      🗄️ <b>sql</b> — generate, explain, analyze or optimize queries
+      <b>document</b> — DOCX, PDF or Markdown output with no watermarks<br>
+      <b>spreadsheet</b> — multi-sheet Excel workbooks<br>
+      <b>diagram</b> — Mermaid flowchart, sequence, ERD, class, Gantt and pie<br>
+      <b>template</b> — BRD, FRD, user story, acceptance criteria, meeting notes, RACI, SWOT and status report<br>
+      <b>dataAnalysis</b> — CSV/JSON summary stats, columns and trends<br>
+      <b>sql</b> — generate, explain, analyze or optimize queries
     </td>
     <td valign="top">
-      🐳 <b>docker</b> — Dockerfile and docker-compose.yml<br>
-      ☸️ <b>k8s</b> — Deployment, Service, ConfigMap and other manifests<br>
-      🌍 <b>terraform</b> — main.tf, variables.tf and outputs.tf<br>
-      📜 <b>scriptGen</b> — Bash, PowerShell, Python and Batch scripts<br>
-      🔐 <b>ssh</b> — remote commands (set to <code>ask</code> by default)<br>
-      🌐 <b>network</b> — ping, traceroute, DNS, port checks and config generation
+      <b>docker</b> — Dockerfile and docker-compose.yml<br>
+      <b>k8s</b> — Deployment, Service, ConfigMap and other manifests<br>
+      <b>terraform</b> — main.tf, variables.tf and outputs.tf<br>
+      <b>scriptGen</b> — Bash, PowerShell, Python and Batch scripts<br>
+      <b>ssh</b> — remote commands (set to <code>ask</code> by default)<br>
+      <b>network</b> — ping, traceroute, DNS, port checks and config generation
     </td>
   </tr>
   <tr>
@@ -48,24 +54,24 @@
   </tr>
 </table>
 
-<h2 align="center">◈ HIGHLIGHTS ◈</h2>
-<p align="center"><sub>WHAT THE AGENT LOOP GIVES YOU</sub></p>
+## Every action is allow, ask or deny.
+
+The agent loop gives you fine-grained control, plus the conveniences of a long-running assistant.
 
 <table>
   <tr>
-    <td width="33%" valign="top">🛡️ <b>Permission rules</b><br><sub>Each tool resolves to <code>allow</code>, <code>ask</code> or <code>deny</code>. Glob patterns let you write rules like <code>*.env → ask</code>, and you can override rules per agent.</sub></td>
-    <td width="33%" valign="top">🧠 <b>Memory files</b><br><sub>The agents are told to read and update <code>.bacli/memory.md</code> (project) and <code>~/.config/bacli/memory.md</code> (global).</sub></td>
-    <td width="33%" valign="top">♻️ <b>Auto-compaction</b><br><sub>When a session reaches about 80% of the context window, it is forked with a summary so the conversation can continue.</sub></td>
+    <td width="33%" valign="top"><b>Permission rules</b><br><sub>Each tool resolves to <code>allow</code>, <code>ask</code> or <code>deny</code>. Glob patterns let you write rules like <code>*.env → ask</code>, and you can override rules per agent.</sub></td>
+    <td width="33%" valign="top"><b>Memory files</b><br><sub>The agents are told to read and update <code>.bacli/memory.md</code> (project) and <code>~/.config/bacli/memory.md</code> (global).</sub></td>
+    <td width="33%" valign="top"><b>Auto-compaction</b><br><sub>When a session reaches about 80% of the context window, it is forked with a summary so the conversation can continue.</sub></td>
   </tr>
   <tr>
-    <td valign="top">🗂️ <b>Sessions</b><br><sub>Sessions are saved to SQLite at <code>~/.bacli/bacli.db</code>. Press <code>Ctrl+P</code> to browse them and fork or switch.</sub></td>
-    <td valign="top">📝 <b>Plan / build modes</b><br><sub>Type <code>/plan</code> to talk it through without tool calls, then <code>/build</code> to let the agent act.</sub></td>
-    <td valign="top">📡 <b>HTTP + SSE server</b><br><sub><code>bacli serve</code> streams agent events and serves session APIs for other front ends.</sub></td>
+    <td valign="top"><b>Sessions</b><br><sub>Sessions are saved to SQLite at <code>~/.bacli/bacli.db</code>. Press <code>Ctrl+P</code> to browse them and fork or switch.</sub></td>
+    <td valign="top"><b>Plan / build modes</b><br><sub>Type <code>/plan</code> to talk it through without tool calls, then <code>/build</code> to let the agent act.</sub></td>
+    <td valign="top"><b>HTTP + SSE server</b><br><sub><code>bacli serve</code> streams agent events and serves session APIs for other front ends.</sub></td>
   </tr>
 </table>
 
-<h2 align="center">◆ QUICK START ◆</h2>
-<p align="center"><sub>NODE.JS 20+ AND GIT REQUIRED</sub></p>
+## Install in a minute.
 
 The installers clone the repo, build it and `npm link` the `bacli` command. As [SECURITY.md](SECURITY.md) advises, **read a script before you pipe it to a shell.**
 
@@ -102,7 +108,7 @@ bacli sysadmin "Docker Compose for Node.js + Postgres"  # SysAdmin agent
 ```
 
 <details>
-<summary><b>📋 All commands and keys</b></summary>
+<summary><b>All commands and keys</b></summary>
 
 <br>
 
@@ -133,8 +139,7 @@ Commands:
 
 </details>
 
-<h2 align="center">✦ CONFIGURATION ✦</h2>
-<p align="center"><sub>COSMICONFIG + ZOD, LAYERED</sub></p>
+## Configure it in layers.
 
 Settings are merged in this order, with later layers winning: **built-in defaults → global file in your home directory** (`.baclirc.json` or `bacli.config.json`) **→ project file** (`.baclirc`, `.baclirc.json`, `bacli.config.{json,js,ts}` or a `bacli` key in `package.json`) **→ environment variables → CLI flags**. `bacli init` writes a starter `.baclirc.json`. An `apiKey` written as `"${VAR}"` is read from that environment variable.
 
@@ -147,7 +152,7 @@ Settings are merged in this order, with later layers winning: **built-in default
 | `GOOGLE_API_KEY` + `GOOGLE_CX` | Optional. `websearch` uses Google Custom Search, otherwise the DuckDuckGo Instant Answer API |
 
 <details>
-<summary><b>🧾 Example <code>.baclirc.json</code></b></summary>
+<summary><b>Example <code>.baclirc.json</code></b></summary>
 
 <br>
 
@@ -175,40 +180,17 @@ Default permissions: the BA agent can edit files but must `ask` before running `
 
 </details>
 
-<h2 align="center">◈ ARCHITECTURE ◈</h2>
-<p align="center"><sub>ONE AGENT LOOP, THREE FRONT DOORS</sub></p>
+## Under the hood.
 
-```mermaid
-flowchart TB
-  CLI["Commander CLI<br/>bacli · sysadmin · init · serve"]
-  TUI["Ink + React TUI"]
-  SRV["HTTP + SSE server"]
-  CFG["Config<br/>cosmiconfig + Zod"]
-  LOOP["Agent loop<br/>BA · SysAdmin · plan/build"]
-  PERM{"Permission<br/>allow · ask · deny"}
-  TOOLS["Tool registry<br/>8 built-ins · 6 BA · 6 SysAdmin"]
-  LLM["OpenAI-compatible provider<br/>(Vercel AI SDK)"]
-  BUS(["Event bus"])
-  DB[("SQLite<br/>~/.bacli/bacli.db")]
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/architecture-dark.svg">
+  <img src="./.github/readme/architecture-light.svg" width="100%" alt="Architecture: the Commander CLI, the Ink TUI and the HTTP + SSE server front a single agent loop. The loop reads layered config, talks to an OpenAI-compatible provider, stores sessions in SQLite, publishes events to the TUI and server, and routes every tool call through an allow, ask or deny permission check before the tool registry.">
+</picture>
 
-  CLI --> TUI & SRV
-  CFG --> LOOP
-  TUI --> LOOP
-  LOOP <--> LLM
-  LOOP --> PERM --> TOOLS
-  LOOP --> DB
-  LOOP --> BUS --> TUI & SRV
-
-  classDef gold fill:#071331,stroke:#B17A23,color:#ffe293
-  classDef purple fill:#13052d,stroke:#BD3CFF,color:#fff0b7
-  classDef mint fill:#04061d,stroke:#5cf2a6,color:#c9fbe2
-  class CLI,TUI,SRV,CFG gold
-  class LOOP,TOOLS,BUS purple
-  class PERM,LLM,DB mint
-```
+<p align="center"><sub>Vercel AI SDK v6 · Ink 5 · Commander · cosmiconfig · Zod v4 · better-sqlite3 · docx · pdf-lib · ExcelJS · Handlebars · ssh2 · Vitest</sub></p>
 
 <details>
-<summary><b>📡 Server endpoints</b> (<code>bacli serve</code>, default port 4096)</summary>
+<summary><b>Server endpoints</b> (<code>bacli serve</code>, default port 4096)</summary>
 
 <br>
 
@@ -224,15 +206,7 @@ The server sends permissive CORS headers and has **no authentication**. Keep it 
 
 </details>
 
-<h2 align="center">◆ TECH STACK ◆</h2>
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,nodejs,react,sqlite,vitest&amp;theme=dark" alt="TypeScript, Node.js, React, SQLite, Vitest">
-</p>
-
-<p align="center"><sub>Vercel AI SDK v6 · Ink 5 · Commander · cosmiconfig · Zod v4 · better-sqlite3 · docx · pdf-lib · ExcelJS · Handlebars · ssh2 · Vitest</sub></p>
-
-<h2 align="center">✦ DEVELOPMENT ✦</h2>
+## Build it yourself.
 
 | Script | Does |
 |---|---|
@@ -244,7 +218,7 @@ The server sends permissive CORS headers and has **no authentication**. Keep it 
 | `npm run binary` | Package a standalone binary with `pkg` |
 
 <details>
-<summary><b>🗂️ Project structure</b></summary>
+<summary><b>Project structure</b></summary>
 
 <br>
 
@@ -272,7 +246,7 @@ BACLI/
 </details>
 
 <details>
-<summary><b>🗑️ Uninstall</b></summary>
+<summary><b>Uninstall</b></summary>
 
 <br>
 
@@ -287,16 +261,14 @@ On Windows, `install.ps1` clones to `%LOCALAPPDATA%\bacli`. Sessions are stored 
 
 </details>
 
-<h2 align="center">◈ SAFE OPERATION ◈</h2>
-<p align="center"><sub>POWERFUL TOOLS, YOUR RULES</sub></p>
+## Operate it safely.
 
 bacli can run shell commands, edit files and reach remote hosts with whatever credentials its process has. Start with `ask` or `deny` for `bash`, `write`, `ssh` and infrastructure changes. Work inside a version-controlled workspace. Review any generated Terraform, manifests and scripts before you apply them. Keep keys out of prompts and committed config. Full checklist: **[SECURITY.md](SECURITY.md)**.
 
-<h2 align="center">◆ LICENSE ◆</h2>
+## License
 
-<p align="center">MIT — see <a href="LICENSE">LICENSE</a>. Contributions welcome: branch, add tests, run <code>npm test</code>, open a PR.</p>
+MIT — see [LICENSE](LICENSE). Contributions welcome: branch, add tests, run `npm test`, open a PR.
 
-<p align="center">
-  <sub><code>◉ DOCS AND INFRA FROM THE PROMPT // GILDED ORBIT</code></sub><br>
-  <sub>Built by <a href="https://github.com/kamikaze1120">@kamikaze1120</a></sub>
-</p>
+<br>
+
+<p align="center"><sub>bacli<b>.</b> &nbsp; documents and infrastructure from a prompt &nbsp;·&nbsp; built by <a href="https://github.com/kamikaze1120">@kamikaze1120</a></sub></p>
